@@ -24,7 +24,7 @@
   /* ---- apariția secțiunilor ---- */
   if (!still) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    $$('.sec h2, .part h2, .part .cols li, .calc .btn, .r-truck').forEach((x) => { x.classList.add('rise'); io.observe(x); });
+    $$('.sec h2, .part h2, .part .cols li, .calc .btn, .t-head').forEach((x) => { x.classList.add('rise'); io.observe(x); });
   }
 
   const count = (el, to) => {
@@ -91,17 +91,42 @@
     arts.forEach((a) => io.observe(a));
   }
 
-  /* ---- autonomia ---- */
-  const soc = $('#soc');
-  if (soc) {
-    const bat = $('.r-bat'), km = $('#km'), v = $('#soc-v'), note = $('.r-note');
-    // bateria desenată ocupă 56,9 % – 83,9 % din lățimea imaginii
+  /* ---- scena camioanelor: cel ales vine în față, i se aprind farurile și i se umple bateria ---- */
+  const stage = $('.g-stage');
+  if (stage) {
+    const T = $$('.g-t', stage), N = T.length, soc = $('#soc'), km = $('#km'), kwh = $('#kwh'), v = $('#soc-v'), note = $('.g-note');
+    let cur = 0, lit = still;
     const draw = () => {
-      const s = +soc.value, c = +$('input[name=mass]:checked').value; soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`);
-      v.textContent = `${nf.format(s)}%`; count(km, Math.round(600 * s / 100 / c / 5) * 5);
-      bat.style.clipPath = `inset(0 ${(100 - (56.9 + 27 * s / 100)).toFixed(2)}% 0 0)`;
+      const s = +soc.value, c = +$('input[name=mass]:checked').value, t = T[cur];
+      soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`); v.textContent = `${nf.format(s)}%`;
+      T.forEach((x, i) => { const [a, b] = x.dataset.x.split(',').map(Number), f = lit && i === cur ? s / 100 : 0; $('.g-bat', x).style.clipPath = `inset(0 ${(100 - (a + (b - a) * f)).toFixed(2)}% 0 0)`; });
+      count(kwh, +t.dataset.kwh); count(km, lit ? Math.round(t.dataset.kwh * s / 100 / c / 5) * 5 : 0);
       note.textContent = note.dataset.note.replace('{c}', new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(c));
     };
-    soc.addEventListener('input', draw); $$('input[name=mass]').forEach((r) => r.addEventListener('change', draw)); draw();
+    const go = (n) => {
+      cur = (n + N) % N;
+      T.forEach((x, i) => { let o = i - cur; if (o > N / 2) o -= N; if (o < -(N - 1) / 2) o += N; x.style.setProperty('--o', o); x.dataset.o = o; x.setAttribute('aria-pressed', String(i === cur)); });
+      draw();
+    };
+    T.forEach((x, i) => x.addEventListener('click', () => go(i)));
+    $('.g-nav.prev').addEventListener('click', () => go(cur - 1)); $('.g-nav.next').addEventListener('click', () => go(cur + 1));
+    stage.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(cur + d); T[cur].focus({ preventScroll: true }); } });
+    let x0 = null; stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    soc.addEventListener('input', () => { lit = true; stage.classList.add('drag'); draw(); }); soc.addEventListener('change', () => stage.classList.remove('drag'));
+    $$('input[name=mass]').forEach((r) => r.addEventListener('change', draw)); stage.classList.add('ready'); go(0);
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); stage.classList.add('lit'); lit = true; draw(); } }, { threshold: .45 }); io.observe(stage);
+  }
+
+  /* ---- semiremorcile: stopurile se aprind la cea aleasă ---- */
+  const row = $('.t-row');
+  if (row) {
+    const B = $$('.t-b', row), spec = $('.t-spec'), u = (n, m, d = 2) => `${new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n)} ${m}`;
+    const pick = (b) => {
+      B.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const w = +b.dataset.w, own = spec.dataset.own;
+      const val = w ? { l: u(16.5, 'm'), w: u(w, 'm'), h: u(4, 'm'), g: u(40, 't', 0) } : { l: own, w: own, h: own, g: own };
+      $$('dd', spec).forEach((d) => { d.textContent = val[d.dataset.k]; }); spec.classList.toggle('own', !w);
+    };
+    B.forEach((b) => b.addEventListener('click', () => pick(b))); pick(B[0]);
   }
 })();
