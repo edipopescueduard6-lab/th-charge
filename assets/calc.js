@@ -349,7 +349,9 @@
     });
     if (!r) return;
     i.addEventListener('keydown', ev => step(f.id, ev));
-    r.addEventListener('input', () => { set(f.id, T.roundTo(+r.value, f.dec)); glide = false; });
+    let held = null; r.addEventListener('pointerdown', () => { held = st.v[f.id]; });
+      r.addEventListener('pointercancel', () => { if (!empty(held)) set(f.id, T.roundTo(f.pct ? held * 100 : held, f.pct ? 2 : f.dec)); });
+      r.addEventListener('input', () => { set(f.id, T.roundTo(+r.value, f.dec)); glide = false; });
   });
   $('route').addEventListener('change', () => onRoute($('route').value));
   $('depot').addEventListener('change', () => { st.sel.depot = $('depot').value; refill(); schedule(); });
