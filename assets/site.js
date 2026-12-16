@@ -96,13 +96,14 @@
   const stage = $('.g-stage');
   if (stage) {
     const T = $$('.g-t', stage), N = T.length, soc = $('#soc'), km = $('#km'), kwh = $('#kwh'), v = $('#soc-v'), note = $('.g-note');
-    let cur = 0, lit = still, told = '';
+    const lab = $('.g-km span'), most = lab.textContent, use = $('#use'); let cur = 0, lit = still, told = '';
     const draw = () => {
-      const s = +soc.value, c = +$('input[name=mass]:checked').value, t = T[cur];
+      const s = +soc.value, m = $('input[name=mass]:checked').value, t = T[cur], d = t.dataset, top = m === 'max';     // valoarea producătorului sau estimarea de iarnă
       soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`); v.textContent = pct.format(s / 100);
       T.forEach((x, i) => { const [a, b] = x.dataset.x.split(',').map(Number), f = lit && i === cur ? s / 100 : 0; $('.g-bat', x).style.clipPath = `inset(0 ${(100 - (a + (b - a) * f)).toFixed(2)}% 0 0)`; });
-      count(kwh, +t.dataset.kwh); const R = Math.round(t.dataset.kwh * s / 100 / c / 5) * 5; count(km, lit ? R : 0); soc.setAttribute('aria-valuetext', `${v.textContent}, ${nf.format(R)} km`); told = `${$('.g-name', t).textContent}, ${v.textContent}: ${nf.format(R)} km`;
-      note.textContent = note.dataset.note.replace('{c}', new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(c));
+      count(kwh, +t.dataset.kwh); const R = Math.round((top ? d.max * s / 100 : d.use * s / 100 / m) / 5) * 5; count(km, lit ? R : 0); soc.setAttribute('aria-valuetext', `${v.textContent}, ${nf.format(R)} km`); told = `${$('.g-name', t).textContent}, ${v.textContent}: ${nf.format(R)} km`;
+      lab.textContent = top ? most : lab.dataset.est; use.textContent = use.dataset.t.replace('{u}', nf.format(d.use));
+      note.textContent = top ? note.dataset.max.replace('{r}', d.r || nf.format(d.max)).replace('{cond}', d.cond ? ` (${d.cond})` : '') : note.dataset.note.replace('{c}', new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(m));
     };
     const go = (n) => {
       cur = (n + N) % N;
@@ -122,11 +123,11 @@
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); stage.classList.add('lit'); lit = true; draw(); } }, { threshold: .45 }); io.observe(stage);
   }
 
-  /* ---- stația: încărcarea pornită de vizitator (621 kWh, 20 → 80 %, 340 kW, ca simulatorul aplicației) ---- */
+  /* ---- stația: încărcarea pornită de vizitator (600 kWh utilizabili, 20 → 80 %, 340 kW) ---- */
   const own = $('.own');
   if (own) {
     const b = $('.o-bar .btn', own), scene = $('.o-scene', own), bat = $('.o-bat', own), out = {}; $$('[data-o]', own).forEach((x) => { out[x.dataset.o] = x; });
-    const CAP = 621, KW = 340, A = 20, Z = 80; let run = 0;
+    const CAP = 600, KW = 340, A = 20, Z = 80; let run = 0;
     const put = (k, kw) => {
       const s = A + (Z - A) * k, e = CAP * (s - A) / 100;
       bat.style.clipPath = `inset(0 ${(100 - (57.1 + 26.5 * s / 100)).toFixed(2)}% 0 0)`;
