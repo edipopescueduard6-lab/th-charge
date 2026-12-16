@@ -1,0 +1,107 @@
+/* Termohabitat Charge: interacțiunile primei pagini. Fără biblioteci și fără cereri spre alte servere; fără JavaScript pagina
+   rămâne completă (harta statică, ecranele aplicației sub fiecare funcție). */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const lang = document.documentElement.lang || 'en', nf = new Intl.NumberFormat(lang);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const save = !!(navigator.connection && navigator.connection.saveData);
+  document.documentElement.classList.add('js');
+
+  /* ---- filmele: pornesc doar când se văd; buton de oprire; cu mișcare redusă sau economie de date rămâne imaginea ---- */
+  const vids = $$('video.bgv'), btn = $('.vbtn'); let off = still || save;
+  const sync = (v, on) => { if (on && !off) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); };
+  const vis = new WeakMap();
+  if (off) vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { vis.set(e.target, e.isIntersecting); sync(e.target, e.isIntersecting); }), { threshold: .05 });
+  vids.forEach((v) => vio.observe(v));
+  if (btn) {
+    const paint = () => { btn.classList.toggle('off', off); btn.setAttribute('aria-label', off ? btn.dataset.play : btn.dataset.pause); };
+    btn.hidden = false; paint();
+    btn.addEventListener('click', () => { off = !off; paint(); vids.forEach((v) => sync(v, vis.get(v))); });
+  }
+
+  /* ---- apariția secțiunilor ---- */
+  if (!still) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.sec h2, .part h2, .part .cols li, .calc .btn, .r-truck').forEach((x) => { x.classList.add('rise'); io.observe(x); });
+  }
+
+  const count = (el, to) => {
+    const from = +el.dataset.v || 0; el.dataset.v = to;
+    if (still || from === to) { el.textContent = nf.format(to); return; }
+    const t0 = performance.now(), id = (el._r = (el._r || 0) + 1);
+    const step = (t) => { if (el._r !== id) return; const k = Math.min(1, (t - t0) / 600), e = 1 - (1 - k) ** 3; el.textContent = nf.format(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
+  /* ---- harta: țările se pot apăsa; lista face același lucru din tastatură și pe telefon ---- */
+  const box = $('.m-map');
+  if (box) fetch(box.dataset.src).then((r) => (r.ok ? r.json() : Promise.reject())).then((M) => {
+    const NS = 'http://www.w3.org/2000/svg', mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    let names = null; try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch { /* codul țării */ }
+    const nm = (c) => (names && names.of(c)) || c;
+    const img = $('img', box), sel = $('#cc'), back = $('.m-back', box), tip = $('.tip', box), ctl = $('.m-ctl'), title = $('.m-name'), all = title.textContent;
+    const svg = mk('svg', { viewBox: `0 0 ${M.w} ${M.h}`, role: 'img', 'aria-label': img.alt }), g = mk('g', { class: 'z' }), land = mk('g', { class: 'land' });
+    const layers = ['p', 'o', 'y'].map((k) => mk('g', { class: `dots ${k}` })), IDX = { p: 2, o: 1, y: 0 };
+    const by = new Map();
+    for (const c of M.c) {
+      const p = mk('path', { d: c.d, class: c.n ? 'has' : '' }); land.append(p);
+      if (!c.n) continue;
+      c.el = p; by.set(c.c, c); p.dataset.c = c.c;
+      c.dots = ['p', 'o', 'y'].map((k, i) => { const d = mk('path', { d: c.s[IDX[k]] }); layers[i].append(d); return d; });
+    }
+    g.append(land, ...layers); svg.append(g); img.replaceWith(svg); ctl.hidden = false;
+    const tot = [0, 1, 2].map((i) => [...by.values()].reduce((s, c) => s + c.n[i], 0));
+    [...by.keys()].sort((a, b) => nm(a).localeCompare(nm(b), lang)).forEach((c) => sel.append(new Option(nm(c), c)));
+    const outs = ['#n-open', '#n-yes', '#n-plan'].map((s) => $(s)); let cur = '';
+    const set = (n) => { count(outs[0], n[0] + n[1]); count(outs[1], n[0]); count(outs[2], n[2]); };
+    outs.forEach((o) => { o.dataset.v = 0; }); outs[0].dataset.v = 0;
+    const pick = (cc) => {
+      cur = by.has(cc) ? cc : ''; const c = by.get(cur);
+      for (const x of by.values()) x.el.classList.toggle('on', x === c);
+      svg.classList.toggle('near', !!c); sel.value = cur; back.hidden = !c; title.textContent = c ? nm(cur) : all; set(c ? c.n : tot);
+      if (!c) { g.style.transform = ''; return; }
+      const [x, y, w, h] = c.b, k = Math.min(9, .82 * Math.min(M.w / Math.max(w, 24), M.h / Math.max(h, 24)));
+      g.style.transform = `translate(${M.w / 2 - (x + w / 2) * k}px, ${M.h / 2 - (y + h / 2) * k}px) scale(${k})`;
+    };
+    svg.addEventListener('click', (e) => { const cc = e.target.dataset && e.target.dataset.c; if (cc) pick(cc === cur ? '' : cc); else if (cur) pick(''); });
+    svg.addEventListener('pointermove', (e) => {
+      const c = e.pointerType === 'mouse' && by.get(e.target.dataset && e.target.dataset.c);
+      if (!c) { tip.hidden = true; return; }
+      const r = box.getBoundingClientRect(); tip.hidden = false; tip.textContent = `${nm(c.c)}: ${nf.format(c.n[0] + c.n[1])}`;
+      tip.style.left = `${Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 4)}px`; tip.style.top = `${e.clientY - r.top + 16}px`;
+    });
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+    sel.addEventListener('change', () => pick(sel.value)); back.addEventListener('click', () => { pick(''); sel.focus(); });
+    $$('.seg button', ctl).forEach((b) => b.addEventListener('click', () => {
+      $$('.seg button', ctl).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); svg.dataset.f = b.dataset.f;
+    }));
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); svg.classList.add('live'); set(tot); } }, { threshold: .2 });
+    io.observe(box);
+  }).catch(() => {});
+
+  /* ---- ecranele aplicației: telefonul fix își schimbă ecranul odată cu funcția citită ---- */
+  const phone = $('.phone'), arts = $$('.s-list article');
+  if (phone && arts.length) {
+    const shots = arts.map((a) => { const i = $('img', a).cloneNode(); i.removeAttribute('loading'); i.loading = 'lazy'; phone.append(i); return i; });
+    const show = (n) => { shots.forEach((s, i) => s.classList.toggle('on', i === n)); arts.forEach((a, i) => a.classList.toggle('on', i === n)); };
+    show(0);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(+e.target.dataset.s); }), { rootMargin: '-45% 0px -45% 0px' });
+    arts.forEach((a) => io.observe(a));
+  }
+
+  /* ---- autonomia ---- */
+  const soc = $('#soc');
+  if (soc) {
+    const bat = $('.r-bat'), km = $('#km'), v = $('#soc-v'), note = $('.r-note');
+    // bateria desenată ocupă 56,9 % – 83,9 % din lățimea imaginii
+    const draw = () => {
+      const s = +soc.value, c = +$('input[name=mass]:checked').value; soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`);
+      v.textContent = `${nf.format(s)}%`; count(km, Math.round(600 * s / 100 / c / 5) * 5);
+      bat.style.clipPath = `inset(0 ${(100 - (56.9 + 27 * s / 100)).toFixed(2)}% 0 0)`;
+      note.textContent = note.dataset.note.replace('{c}', new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(c));
+    };
+    soc.addEventListener('input', draw); $$('input[name=mass]').forEach((r) => r.addEventListener('change', draw)); draw();
+  }
+})();

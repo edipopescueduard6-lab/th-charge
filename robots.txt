@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edipopescueduard6-lab.github.io/th-charge/sitemap.xml
