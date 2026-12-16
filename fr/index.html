@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termohabitat Charge | Recharge des camions électriques en Europe</title>
+<meta name="description" content="Stations de recharge pour camions électriques dans 32 pays et données de flotte en temps réel, dans une seule application pour Android et iOS.">
+<link rel="canonical" href="https://edipopescueduard6-lab.github.io/th-charge/fr/"><link rel="alternate" hreflang="en" href="https://edipopescueduard6-lab.github.io/th-charge/"><link rel="alternate" hreflang="nl" href="https://edipopescueduard6-lab.github.io/th-charge/nl/"><link rel="alternate" hreflang="fr" href="https://edipopescueduard6-lab.github.io/th-charge/fr/"><link rel="alternate" hreflang="de" href="https://edipopescueduard6-lab.github.io/th-charge/de/"><link rel="alternate" hreflang="es" href="https://edipopescueduard6-lab.github.io/th-charge/es/"><link rel="alternate" hreflang="sv" href="https://edipopescueduard6-lab.github.io/th-charge/sv/"><link rel="alternate" hreflang="it" href="https://edipopescueduard6-lab.github.io/th-charge/it/"><link rel="alternate" hreflang="da" href="https://edipopescueduard6-lab.github.io/th-charge/da/"><link rel="alternate" hreflang="ro" href="https://edipopescueduard6-lab.github.io/th-charge/ro/"><link rel="alternate" hreflang="x-default" href="https://edipopescueduard6-lab.github.io/th-charge/">
+<meta property="og:title" content="Termohabitat Charge | Recharge des camions électriques en Europe"><meta property="og:description" content="Stations de recharge pour camions électriques dans 32 pays et données de flotte en temps réel, dans une seule application pour Android et iOS."><meta property="og:type" content="website"><meta property="og:url" content="https://edipopescueduard6-lab.github.io/th-charge/fr/">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-home">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../fr/">Termohabitat <b>Charge</b></a>
+<nav aria-label="Menu principal"><ul><li><a href="#stations">Stations</a></li><li><a href="#app">L’application</a></li><li><a href="#trucks">Camions</a></li><li><a href="../fr/calculator/">Calcul des coûts</a></li><li><a href="#partners">Partenaires</a></li><li><a href="../fr/support/">Assistance</a></li></ul></nav>
+<details class="lang"><summary><span class="vh">Langue: </span>Français</summary><ul><li><a lang="en" hreflang="en" href="../">English</a></li><li><a lang="nl" hreflang="nl" href="../nl/">Nederlands</a></li><li><a lang="fr" hreflang="fr" href="../fr/" aria-current="page">Français</a></li><li><a lang="de" hreflang="de" href="../de/">Deutsch</a></li><li><a lang="es" hreflang="es" href="../es/">Español</a></li><li><a lang="sv" hreflang="sv" href="../sv/">Svenska</a></li><li><a lang="it" hreflang="it" href="../it/">Italiano</a></li><li><a lang="da" hreflang="da" href="../da/">Dansk</a></li><li><a lang="ro" hreflang="ro" href="../ro/">Română</a></li></ul></details>
+</div></header>
+<main id="main">
+<section class="hero">
+<video class="bgv" autoplay muted loop playsinline preload="metadata" poster="../assets/video/hero-poster.webp" aria-hidden="true" tabindex="-1"><source src="../assets/video/hero-720.webm" type="video/webm" media="(max-width:900px)"><source src="../assets/video/hero-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="../assets/video/hero-1080.webm" type="video/webm"><source src="../assets/video/hero-1080.mp4" type="video/mp4"></video>
+<div class="wrap"><h1>La recharge des camions électriques partout en Europe. Une seule application.</h1><p class="lead">Termohabitat Charge réunit les stations de recharge pour poids lourds et les données en temps réel de votre flotte.</p>
+<p class="btns"><a class="btn" href="#app">Découvrir l’application</a><a class="btn line" href="#stations">Explorer la carte</a></p></div>
+<button class="vbtn" type="button" hidden data-pause="Mettre la vidéo en pause" data-play="Lire la vidéo" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-pause" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
+
+<section id="stations" class="sec dark mapsec"><div class="wrap">
+<div class="m-side"><h2>Stations de recharge dans 32 pays</h2><p class="m-p">Sélectionnez un pays sur la carte ou dans la liste pour afficher les stations destinées aux camions électriques.</p>
+<div class="m-ctl" hidden><label for="cc">Pays</label><select id="cc"><option value="">Toute l’Europe</option></select>
+<div class="seg" role="group" aria-label="Stations de recharge dans 32 pays"><button type="button" data-f="all" aria-pressed="true">Toutes les stations</button><button type="button" data-f="yes" aria-pressed="false">Accès poids lourds confirmé</button><button type="button" data-f="plan" aria-pressed="false">En développement</button></div></div>
+<div class="m-out" aria-live="polite"><p class="m-name">Toute l’Europe</p><dl><div class="k2"><dt>Stations ouvertes</dt><dd id="n-open">3 818</dd></div><div class="k1"><dt>Avec accès poids lourds confirmé</dt><dd id="n-yes">309</dd></div><div class="k3"><dt>En développement ou en cours de vérification</dt><dd id="n-plan">725</dd></div></dl></div>
+</div>
+<div class="m-map" data-src="../assets/map.json"><img src="../assets/img/map.svg" width="1000" height="981" alt="Carte de l’Europe avec les stations de recharge pour camions"><button class="m-back" type="button" hidden>Toute l’Europe</button><p class="tip" hidden></p></div>
+<p class="m-src">Stations d’au moins 350 kW par point de recharge, données au 16 décembre 2026. © contributeurs OpenStreetMap, registres nationaux et autres sources publiques.</p>
+</div></section>
+
+<section id="app" class="sec show"><div class="wrap">
+<h2>L’application pour les conducteurs et les gestionnaires de flotte</h2>
+<div class="s-grid"><div class="s-list">
+<article data-s="0"><h3>Votre camion, en temps réel</h3><p>Niveau de batterie, autonomie, poids, température extérieure et kilométrage, actualisés automatiquement. L’autonomie est estimée à partir de la consommation mesurée sur des trajets réels et du poids du véhicule.</p><img src="../assets/img/app/home-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="1"><h3>Toute la flotte sur un seul écran</h3><p>La position, l’état et l’autonomie de chaque camion, dans une liste et sur la carte. Les données ne sont visibles que par les utilisateurs autorisés de l’entreprise.</p><img src="../assets/img/app/fleet-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="2"><h3>Une carte européenne des stations</h3><p>Les stations de recharge pour poids lourds dans toute l’Europe, avec filtres par puissance et par accès, recherche par ville ou par station et sites favoris.</p><img src="../assets/img/app/map-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="3"><h3>Tarifs, puissance et connecteurs</h3><p>La page de chaque station réunit la puissance, les connecteurs, le nombre de points de recharge, l’opérateur et les tarifs publiés, avec leur source et leur date.</p><img src="../assets/img/app/station-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="4"><h3>Services et stationnement à proximité</h3><p>Parking pour camions, douches, restaurant, commerce ou Wi-Fi, avec la distance jusqu’à chacun et les horaires d’ouverture du site.</p><img src="../assets/img/app/amen-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="5"><h3>Vue satellite</h3><p>Des images aériennes détaillées du site, pour vérifier l’accès et l’espace de manœuvre avant l’arrivée.</p><img src="../assets/img/app/sat-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+<article data-s="6"><h3>Mode nuit</h3><p>Une interface sombre à fort contraste, conçue pour une utilisation de nuit.</p><img src="../assets/img/app/night-en.webp" width="780" height="1688" alt="" loading="lazy"></article>
+</div><div class="s-phone" aria-hidden="true"><div class="phone"></div></div></div>
+<p class="small">Les véhicules et les lieux affichés sont donnés à titre d’exemple.</p>
+</div></section>
+
+<section id="trucks" class="sec dark garage"><div class="wrap g-head"><h2>Choisissez le camion, découvrez son autonomie</h2><p>Sélectionnez le modèle, le niveau de batterie et le poids de l’ensemble.</p></div>
+<div class="g-stage" role="group" aria-label="Choisissez le camion, découvrez son autonomie">
+<button type="button" class="g-t" data-i="0" data-kwh="621" data-x="57.1,83.6" aria-pressed="true"><span class="g-art"><img src="../assets/img/trucks/eactros600.webp" width="720" height="570" alt="" loading="lazy"><img class="g-bat" src="../assets/img/trucks/eactros600-battery.webp" width="720" height="570" alt="" loading="lazy"><i class="lamp" style="left:25.4%;top:79.5%"></i><i class="lamp s" style="left:6.6%;top:77.5%"></i></span><span class="g-name">Mercedes-Benz eActros 600</span></button>
+<button type="button" class="g-t" data-i="1" data-kwh="534" data-x="63.9,86.9" aria-pressed="false"><span class="g-art"><img src="../assets/img/trucks/etgx.webp" width="720" height="581" alt="" loading="lazy"><img class="g-bat" src="../assets/img/trucks/etgx-battery.webp" width="720" height="581" alt="" loading="lazy"><i class="lamp" style="left:33%;top:72.3%"></i><i class="lamp s" style="left:5.4%;top:66.5%"></i></span><span class="g-name">MAN eTGX</span></button>
+<button type="button" class="g-t" data-i="2" data-kwh="540" data-x="61.0,86.8" aria-pressed="false"><span class="g-art"><img src="../assets/img/trucks/fh-electric.webp" width="720" height="603" alt="" loading="lazy"><img class="g-bat" src="../assets/img/trucks/fh-electric-battery.webp" width="720" height="603" alt="" loading="lazy"><i class="lamp" style="left:29.6%;top:78.6%"></i><i class="lamp s" style="left:4.9%;top:74.5%"></i></span><span class="g-name">Volvo FH Electric</span></button>
+<button type="button" class="g-t" data-i="3" data-kwh="728" data-x="67.5,88.5" aria-pressed="false"><span class="g-art"><img src="../assets/img/trucks/scania-bev.webp" width="720" height="599" alt="" loading="lazy"><img class="g-bat" src="../assets/img/trucks/scania-bev-battery.webp" width="720" height="599" alt="" loading="lazy"><i class="lamp" style="left:40.8%;top:72.6%"></i><i class="lamp s" style="left:14.4%;top:70%"></i></span><span class="g-name">Scania BEV</span></button>
+<button type="button" class="g-nav prev" aria-label="Modèle précédent"></button><button type="button" class="g-nav next" aria-label="Modèle suivant"></button></div>
+<div class="wrap g-panel">
+<div class="g-f"><label for="soc"><span>Niveau de batterie</span><output id="soc-v" for="soc">80%</output></label><input id="soc" type="range" min="5" max="100" step="1" value="80"></div>
+<fieldset><legend>Poids total</legend><label><input type="radio" name="mass" value="1.36"><span>Moins de 35 t</span></label><label><input type="radio" name="mass" value="1.6" checked><span>Plus de 35 t</span></label></fieldset>
+<p class="g-kwh"><span>Batterie installée</span><strong><b id="kwh">621</b> kWh</strong></p>
+<p class="g-km" aria-live="polite"><span>Autonomie estimée</span><strong><b id="km">310</b> km</strong></p>
+<p class="g-note" data-note="Estimation pour une consommation moyenne de {c} kWh/km. L’autonomie réelle dépend de la configuration, de l’itinéraire, de la vitesse et des conditions météorologiques. Les capacités de batterie sont celles communiquées par les constructeurs."></p></div>
+<div class="wrap t-sec"><div class="t-head"><h3>Pour tout type de semi-remorque</h3><p>Le profil du véhicule dans l’application comprend le type de carrosserie et les dimensions de l’ensemble, afin de vérifier les limites des stations.</p></div>
+<div class="t-row" role="group" aria-label="Pour tout type de semi-remorque">
+<button type="button" class="t-b" data-w="2.55" aria-pressed="true"><span class="t-art"><img src="../assets/img/trailers/tarp.webp" width="480" height="806" alt="" loading="lazy"><i class="tl" style="left:5%;top:82%;width:13.5%"></i><i class="tl" style="right:5%;top:82%;width:13.5%"></i></span><span class="t-n">Bâchée</span></button>
+<button type="button" class="t-b" data-w="2.6" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/reefer.webp" width="480" height="791" alt="" loading="lazy"><i class="tl" style="left:5%;top:82%;width:13.5%"></i><i class="tl" style="right:5%;top:82%;width:13.5%"></i></span><span class="t-n">Frigorifique</span></button>
+<button type="button" class="t-b" data-w="2.55" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/box.webp" width="480" height="792" alt="" loading="lazy"><i class="tl" style="left:5%;top:81.7%;width:13.5%"></i><i class="tl" style="right:5%;top:81.7%;width:13.5%"></i></span><span class="t-n">Fourgon</span></button>
+<button type="button" class="t-b" data-w="2.55" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/mega.webp" width="480" height="806" alt="" loading="lazy"><i class="tl" style="left:5%;top:84%;width:13.5%"></i><i class="tl" style="right:5%;top:84%;width:13.5%"></i></span><span class="t-n">Mega</span></button>
+<button type="button" class="t-b" data-w="2.55" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/container.webp" width="480" height="803" alt="" loading="lazy"><i class="tl" style="left:5%;top:82.3%;width:13.5%"></i><i class="tl" style="right:5%;top:82.3%;width:13.5%"></i></span><span class="t-n">Porte-conteneurs</span></button>
+<button type="button" class="t-b" data-w="2.55" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/tank.webp" width="480" height="738" alt="" loading="lazy"><i class="tl" style="left:5%;top:85.7%;width:13.5%"></i><i class="tl" style="right:5%;top:85.7%;width:13.5%"></i></span><span class="t-n">Citerne</span></button>
+<button type="button" class="t-b" data-w="2.55" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/flatbed.webp" width="480" height="494" alt="" loading="lazy"><i class="tl" style="left:5%;top:71.1%;width:13.5%"></i><i class="tl" style="right:5%;top:71.1%;width:13.5%"></i></span><span class="t-n">Plateau</span></button>
+<button type="button" class="t-b" data-w="0" aria-pressed="false"><span class="t-art"><img src="../assets/img/trailers/special.webp" width="480" height="657" alt="" loading="lazy"><i class="tl" style="left:21%;top:89.2%;width:8.4%"></i><i class="tl" style="right:21%;top:89.2%;width:8.4%"></i></span><span class="t-n">Hors gabarit</span></button>
+</div>
+<dl class="t-spec" aria-live="polite" data-own="Valeurs saisies par l’utilisateur"><div><dt>Longueur</dt><dd data-k="l"></dd></div><div><dt>Largeur</dt><dd data-k="w"></dd></div><div><dt>Hauteur</dt><dd data-k="h"></dd></div><div><dt>Poids total</dt><dd data-k="g"></dd></div></dl></div>
+</section>
+
+<section class="calc dark">
+<video class="bgv" muted loop playsinline preload="none" poster="../assets/video/calc-poster.webp" aria-hidden="true" tabindex="-1"><source src="../assets/video/calc-720.webm" type="video/webm" media="(max-width:900px)"><source src="../assets/video/calc-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="../assets/video/calc-1080.webm" type="video/webm"><source src="../assets/video/calc-1080.mp4" type="video/mp4"></video>
+<div class="wrap"><div><h2>Diesel ou électrique ?</h2><p>Comparez le coût total de possession selon les itinéraires et le kilométrage annuel de votre entreprise.</p></div><a class="btn" href="../fr/calculator/">Ouvrir le calculateur</a></div></section>
+
+<section id="partners" class="part dark">
+<video class="bgv" muted loop playsinline preload="none" poster="../assets/video/part-poster.webp" aria-hidden="true" tabindex="-1"><source src="../assets/video/part-720.webm" type="video/webm" media="(max-width:900px)"><source src="../assets/video/part-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="../assets/video/part-1080.webm" type="video/webm"><source src="../assets/video/part-1080.mp4" type="video/mp4"></video>
+<div class="wrap"><h2>Devenez partenaire</h2><p class="lead">Termohabitat Charge s’adresse aux entreprises qui investissent dans le transport électrique de marchandises.</p>
+<ul class="cols"><li><h3>Entreprises de transport</h3><p>Suivez votre flotte électrique en temps réel et donnez à vos conducteurs accès aux stations de recharge adaptées.</p></li><li><h3>Opérateurs de stations de recharge</h3><p>Présentez vos stations aux conducteurs de camions électriques dans toute l’Europe.</p></li><li><h3>Partenaires technologiques</h3><p>Développez avec nous des solutions numériques pour le transport électrique.</p></li></ul>
+<p><a class="btn" href="mailto:eduard.termohabitat@gmail.com?subject=Termohabitat%20Charge">Nous contacter</a></p></div>
+</section>
+
+<section id="install" class="sec get"><div class="wrap"><div><h2>Installez Termohabitat Charge</h2><p>Application gratuite pour les conducteurs et les flottes, sur Android et iOS.</p></div><p class="stores"><span class="btn" aria-disabled="true">Bientôt sur Google Play</span><span class="btn" aria-disabled="true">Bientôt dans l’App Store</span></p></div></section>
+
+</main>
+<footer><div class="wrap">
+<div class="f-co"><p class="f-name">Termohabitat Charge</p>
+<p>L’application pour les conducteurs et les flottes de camions électriques.</p>
+<address>TERMOHABITAT S.R.L.<br>Str. Antreprenorilor nr. 16 și 18, sat Pătrăuți<br>com. Pătrăuți, jud. Suceava, Roumanie<br>CUI 30688468 · registre du commerce J2012000822337</address>
+<p><a href="mailto:eduard.termohabitat@gmail.com">eduard.termohabitat@gmail.com</a></p></div>
+<nav aria-label="Pages juridiques et aide"><ul><li><a href="../fr/privacy/">Politique de confidentialité</a></li><li><a href="../fr/terms/">Conditions d’utilisation</a></li><li><a href="../fr/delete-account/">Suppression du compte</a></li><li><a href="../fr/delete-data/">Suppression de certaines données</a></li><li><a href="../fr/support/">Assistance</a></li><li><a href="../fr/licences/">Sources et licences</a></li></ul></nav>
+</div><div class="wrap f-end"><p>© 2026 Termohabitat S.R.L.</p></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

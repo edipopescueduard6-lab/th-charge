@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const lang = document.documentElement.lang || 'en', nf = new Intl.NumberFormat(lang);
+  const lang = document.documentElement.lang || 'en', nf = new Intl.NumberFormat(lang, { useGrouping: 'always' }), pct = new Intl.NumberFormat(lang, { style: 'percent' });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const save = !!(navigator.connection && navigator.connection.saveData);
   document.documentElement.classList.add('js');
@@ -98,7 +98,7 @@
     let cur = 0, lit = still;
     const draw = () => {
       const s = +soc.value, c = +$('input[name=mass]:checked').value, t = T[cur];
-      soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`); v.textContent = `${nf.format(s)}%`;
+      soc.style.setProperty('--p', `${(s - 5) / 95 * 100}%`); v.textContent = pct.format(s / 100);
       T.forEach((x, i) => { const [a, b] = x.dataset.x.split(',').map(Number), f = lit && i === cur ? s / 100 : 0; $('.g-bat', x).style.clipPath = `inset(0 ${(100 - (a + (b - a) * f)).toFixed(2)}% 0 0)`; });
       count(kwh, +t.dataset.kwh); count(km, lit ? Math.round(t.dataset.kwh * s / 100 / c / 5) * 5 : 0);
       note.textContent = note.dataset.note.replace('{c}', new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(c));
