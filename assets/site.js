@@ -118,6 +118,31 @@
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); stage.classList.add('lit'); lit = true; draw(); } }, { threshold: .45 }); io.observe(stage);
   }
 
+  /* ---- stația: încărcarea pornită de vizitator (621 kWh, 20 → 80 %, 340 kW, ca simulatorul aplicației) ---- */
+  const own = $('.own');
+  if (own) {
+    const b = $('.o-bar .btn', own), scene = $('.o-scene', own), bat = $('.o-bat', own), out = {}; $$('[data-o]', own).forEach((x) => { out[x.dataset.o] = x; });
+    const CAP = 621, KW = 340, A = 20, Z = 80; let run = 0;
+    const put = (k, kw) => {
+      const s = A + (Z - A) * k, e = CAP * (s - A) / 100;
+      bat.style.clipPath = `inset(0 ${(100 - (57.1 + 26.5 * s / 100)).toFixed(2)}% 0 0)`;
+      out.kw.textContent = nf.format(Math.round(kw)); out.soc.textContent = pct.format(Math.round(s) / 100); out.kwh.textContent = nf.format(Math.round(e)); out.min.textContent = nf.format(Math.round(e / KW * 60));
+    };
+    const start = () => {
+      const id = ++run; b.textContent = b.dataset.again;
+      if (still) { put(1, 0); return; }
+      scene.classList.add('on'); const t0 = performance.now(), T = 9000;
+      const step = (t) => {
+        if (id !== run) return; const k = Math.min(1, (t - t0) / T), q = Math.max(0, (k - .05) / .95);
+        put(q, k < 1 ? KW * Math.min(1, k / .06) : 0);
+        if (k < 1) requestAnimationFrame(step); else scene.classList.remove('on');
+      };
+      requestAnimationFrame(step);
+    };
+    put(0, 0); b.addEventListener('click', start);
+    if (!still) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { threshold: .6 }); io.observe(scene); }
+  }
+
   /* ---- semiremorcile: stopurile se aprind la cea aleasă ---- */
   const row = $('.t-row');
   if (row) {
